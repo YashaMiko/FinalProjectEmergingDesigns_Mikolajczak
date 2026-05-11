@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever in Missouri — The PFAS Story</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f2ede4;
+    --dark: #16120d;
+    --ink: #2b2218;
+    --muted: #6b5a45;
+    --rust: #b84a1a;
+    --amber: #c47d16;
+    --green: #2a5c38;
+    --teal: #1d5c5c;
+    --red: #961a1a;
+    --border: rgba(43,34,24,0.14);
+    --pad: clamp(28px, 6vw, 80px);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: #16120d;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--pad);
+    padding-bottom: clamp(60px, 8vw, 100px);
+    overflow: hidden;
+  }
+
+  #hero-map {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8fb5a8;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(44px, 9vw, 118px);
+    font-weight: 700;
+    line-height: 0.92;
+    color: #ede8df;
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+  }
+
+  .hero-title span { color: #7fbfb0; font-style: italic; }
+
+  .hero-dek {
+    margin-top: 28px;
+    font-size: clamp(14px, 1.8vw, 18px);
+    color: #8a9e9a;
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-source {
+    position: absolute;
+    bottom: 28px;
+    right: var(--pad);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #4a5e5a;
+    letter-spacing: 0.15em;
+    z-index: 2;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: #5a7a74;
+    text-transform: uppercase;
+  }
+
+  @keyframes nudge {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    55% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ─── TYPOGRAPHY HELPERS ──────────── */
+  .mono { font-family: 'Space Mono', monospace; }
+  .serif { font-family: 'Libre Baskerville', serif; }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  h2.heading {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(32px, 4.5vw, 58px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 28px;
+  }
+
+  p { margin-bottom: 1.3em; }
+  p:last-child { margin-bottom: 0; }
+
+  .lede {
+    font-size: clamp(16px, 1.8vw, 20px);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 580px;
+    margin-bottom: 2em;
+    line-height: 1.6;
+  }
+
+  /* ─── SECTIONS ────────────────────── */
+  .section {
+    padding: clamp(70px, 10vw, 130px) var(--pad);
+  }
+
+  .section-alt { background: #ece7dd; }
+  .section-dark {
+    background: var(--dark);
+    color: #c8c0b0;
+  }
+  .section-dark h2.heading { color: #ede8df; }
+  .section-dark .eyebrow { color: #7fbfb0; }
+  .section-dark .eyebrow::before { background: #7fbfb0; }
+  .section-dark p { color: #a09080; }
+  .section-dark .lede { color: #7a8e8a; }
+
+  /* ─── CONTEXT 2-COL ───────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+
+  @media (max-width: 780px) {
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ─── STAT BLOCKS ─────────────────── */
+  .stat-stack { display: flex; flex-direction: column; gap: 28px; }
+
+  .stat {
+    border-left: 3px solid var(--rust);
+    padding-left: 20px;
+  }
+
+  .stat .n {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rust);
+    display: block;
+  }
+
+  .stat .n.amber { color: var(--amber); }
+  .stat .n.teal  { color: #3a9e9e; }
+  .stat .n.green { color: #4a9e64; }
+
+  .stat .d {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* ─── PFAS SOURCES MAP VIS ─────────── */
+  .map-section {
+    background: #1b1610;
+    padding: clamp(60px, 8vw, 100px) var(--pad);
+  }
+
+  .map-section .eyebrow { color: #e8a070; }
+  .map-section .eyebrow::before { background: #e8a070; }
+  .map-section h2.heading { color: #ede8df; }
+  .map-section .lede { color: #7a8670; }
+
+  .mo-map-wrap {
+    margin-top: 50px;
+    position: relative;
+    background: #1f1a13;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px;
+    border-radius: 4px;
+  }
+
+  .site-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #7a8670;
+    letter-spacing: 0.1em;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── CONTAMINATION BAR CHART ─────── */
+  .conc-section {
+    background: var(--bg);
+  }
+
+  .conc-chart { margin-top: 40px; }
+
+  .conc-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 90px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .conc-row { grid-template-columns: 120px 1fr 60px; }
+  }
+
+  .conc-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .conc-bar-wrap {
+    height: 10px;
+    background: rgba(43,34,24,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .conc-bar {
+    height: 100%;
+    border-radius: 5px;
+    width: 0;
+    transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* EPA limit line indicator */
+  .limit-line {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 1.5px;
+    background: var(--red);
+    left: 0.05%;
+  }
+
+  .conc-val {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .conc-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .limit-callout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    background: rgba(150, 26, 26, 0.08);
+    border-left: 3px solid var(--red);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── SCROLLYTELLING ──────────────── */
+  .scrolly {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ece7dd;
+  }
+
+  @media (max-width: 760px) {
+    .scrolly { grid-template-columns: 1fr; }
+    .scrolly-sticky { display: none; }
+  }
+
+  .scrolly-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #ece7dd;
+  }
+
+  .scrolly-steps {
+    padding: clamp(60px, 8vw, 100px) var(--pad);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 0;
+    opacity: 0.2;
+    transition: opacity 0.4s ease;
+  }
+
+  .step.active { opacity: 1; }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+
+  .step h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  .step p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 380px;
+  }
+
+  .step .year-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .badge-red { background: rgba(150,26,26,0.12); color: var(--red); }
+  .badge-amber { background: rgba(196,125,22,0.12); color: var(--amber); }
+  .badge-teal { background: rgba(29,92,92,0.12); color: var(--teal); }
+  .badge-green { background: rgba(42,92,56,0.12); color: var(--green); }
+
+  /* ─── TIMELINE SECTION ────────────── */
+  .timeline-wrap { margin-top: 50px; }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 24px;
+    margin-bottom: 44px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: relative;
+  }
+
+  .tl-item.vis { opacity: 1; transform: none; }
+
+  .tl-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    text-align: right;
+    padding-top: 3px;
+    line-height: 1;
+  }
+
+  .tl-line {
+    position: absolute;
+    left: 63px;
+    top: 0; bottom: -44px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 59px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--muted);
+    border: 2px solid var(--bg);
+  }
+
+  .section-alt .tl-dot { border-color: #ece7dd; }
+
+  .tl-item.bad .tl-dot  { background: var(--red); }
+  .tl-item.good .tl-dot { background: var(--green); }
+  .tl-item.mid .tl-dot  { background: var(--amber); }
+  .tl-item.info .tl-dot { background: var(--teal); }
+
+  .tl-content h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    color: var(--dark);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .tl-content p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .tl-content .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .tag-mil { background: rgba(150,26,26,0.1); color: var(--red); }
+  .tag-reg { background: rgba(29,92,92,0.1); color: var(--teal); }
+  .tag-chem { background: rgba(43,34,24,0.1); color: var(--muted); }
+  .tag-mo { background: rgba(42,92,56,0.1); color: var(--green); }
+  .tag-legal { background: rgba(196,125,22,0.1); color: var(--amber); }
+
+  /* ─── PULL QUOTE ──────────────────── */
+  .pull {
+    border-left: 4px solid var(--rust);
+    padding: 20px 28px;
+    margin: 40px 0;
+    background: rgba(184,74,26,0.07);
+  }
+
+  .pull blockquote {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(17px, 2vw, 22px);
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.45;
+  }
+
+  .pull cite {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    font-style: normal;
+  }
+
+  /* ─── ACTION CARDS ────────────────── */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .action-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 30px 26px;
+    border-radius: 3px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .action-card:hover { background: rgba(255,255,255,0.09); }
+  .action-card:hover::before { transform: scaleX(1); }
+  .action-card.c1::before { background: #7fbfb0; }
+  .action-card.c2::before { background: #e8a070; }
+  .action-card.c3::before { background: #9e9e6e; }
+
+  .action-card .ico { font-size: 26px; margin-bottom: 16px; }
+
+  .action-card h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px;
+    color: #ede8df;
+    margin-bottom: 10px;
+  }
+
+  .action-card p {
+    font-size: 14px;
+    color: #7a8670;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ─── COLDWATER CREEK CALLOUT ─────── */
+  .creek-callout {
+    background: #1d1a12;
+    border: 1px solid rgba(255,200,100,0.12);
+    padding: 36px 32px;
+    margin: 50px 0;
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .creek-callout::before {
+    content: 'double contamination';
+    position: absolute;
+    top: -1px;
+    left: 32px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: #c47d16;
+    background: #1d1a12;
+    padding: 0 8px;
+    text-transform: uppercase;
+  }
+
+  .creek-callout h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    color: #e8d090;
+    margin-bottom: 10px;
+  }
+
+  .creek-callout p {
+    font-size: 14px;
+    color: #7a7a60;
+    margin: 0;
+  }
+
+  /* ─── REVEAL ──────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.vis { opacity: 1; transform: none; }
+
+  /* ─── FOOTER ──────────────────────── */
+  footer {
+    background: #0e0c08;
+    padding: 50px var(--pad);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #3a3028;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  footer a { color: #5a6858; text-decoration: none; }
+  footer a:hover { color: #7a9878; }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<section class="hero">
+  <canvas id="hero-map"></canvas>
+
+  <div class="hero-label">Missouri / PFAS history & contamination</div>
+  <h1 class="hero-title">
+    Forever in<br><span>Missouri</span>
+  </h1>
+  <p class="hero-dek">
+    From Whiteman Air Force Base to St. Louis's Coldwater Creek, how "forever chemicals" became a permanent feature of Missouri's land and water — and what the state is doing about it.
+  </p>
+
+  <div class="scroll-hint">
+    <svg width="14" height="22" fill="none" viewBox="0 0 14 22">
+      <path d="M7 3v12M3 11l4 6 4-6" stroke="#5a7a74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>scroll</span>
+  </div>
+
+  <div class="hero-source">Source: ITRC Fact Sheet (2020) · EPA · MoDNR · EWG</div>
+</section>
+
+<!-- ─── WHAT ARE PFAS (ITRC-based) ─────────────────── -->
+<section class="section two-col">
+  <div class="reveal">
+    <div class="eyebrow">Background</div>
+    <h2 class="heading">A chemistry born in the 1940s</h2>
+    <p class="lede">The ITRC's 2020 fact sheet traces PFAS chemistry back to the late 1930s. By the 1950s, PFAS were embedded in thousands of everyday products — and the contamination clock had started.</p>
+    <p>Per- and polyfluoroalkyl substances were manufactured through two main industrial processes: electrochemical fluorination (ECF), used by 3M, and fluorotelomerization. Both produce PFAS compounds whose carbon-fluorine bond is among the strongest in organic chemistry — rendering them essentially indestructible in the natural environment.</p>
+    <p>Missouri's story begins not in the state's own laboratories, but in the decisions made by national manufacturers. The chemicals made their way into Missouri through military firefighting foam, industrial wastewater, landfill leachate, and the everyday consumer products residents used in their homes for decades.</p>
+
+    <div class="pull">
+      <blockquote>"PFAS are found in the blood of people and animals all over the world, and are present at low levels in a variety of food sources."</blockquote>
+      <cite>— Missouri Department of Natural Resources, PFAS public guidance</cite>
+    </div>
+  </div>
+
+  <div class="stat-stack reveal">
+    <div class="stat">
+      <span class="n">1938</span>
+      <span class="d">PFAS chemistry first discovered — the starting point of a contamination problem that would reach every Missouri water system tested decades later</span>
+    </div>
+    <div class="stat">
+      <span class="n amber">76%</span>
+      <span class="d">Of Missouri's population served by water supplies sampled in MoDNR's ongoing PFAS testing program — begun in 2013, still expanding</span>
+    </div>
+    <div class="stat">
+      <span class="n teal">29</span>
+      <span class="d">PFAS compounds water systems were required to test for under 2023–2025 federal monitoring rules. Experts say more than 16,000 distinct compounds exist</span>
+    </div>
+    <div class="stat">
+      <span class="n green">$429M</span>
+      <span class="d">Total Investment from Federal infrastructure funding allocated to Missouri for Clean Water and Drinking Water State Revolving Funds from 2022-2026— </span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MAJOR MISSOURI SOURCES MAP ─────────────────── -->
+<iframe title="Missouri counties PFAS levels" aria-label="Choropleth map" id="datawrapper-chart-t6WOG" src="https://datawrapper.dwcdn.net/t6WOG/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="735" data-external="1"></iframe><script type="text/javascript">window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r,i=0;r=e[i];i++)if(r.contentWindow===a.source){var d=a.data["datawrapper-height"][t]+"px";r.style.height=d}}});</script>
+<!-- ─── CONTAMINATION LEVELS ──────────────────────── -->
+<section class="section conc-section">
+  <div class="eyebrow">2024 EPA monitoring data — Missouri</div>
+  <h2 class="heading">How high is too high?</h2>
+  <p class="lede">EPA's new 4 ppt limit for PFOA and 4 ppt for PFOS set in 2024 revealed that several Missouri communities were drinking water well above the legal threshold. The bars below show PFOS levels as a multiple of the federal limit.</p>
+
+  <div class="limit-callout reveal">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><text x="6" y="9" text-anchor="middle" font-family="monospace" font-size="7.5" fill="currentColor">!</text></svg>
+    EPA maximum contaminant level (MCL): 4 ppt PFOS — marked as ▸ at far left of each bar
+  </div>
+
+  <div class="conc-chart reveal" id="concChart">
+    <div class="conc-row">
+      <div>
+        <div class="conc-label">St. Robert</div>
+        <div class="conc-subtitle">Pulaski County</div>
+      </div>
+      <div class="conc-bar-wrap">
+        <div class="conc-bar" data-pct="84" style="background: #b84a1a;"></div>
+        <div class="limit-line"></div>
+      </div>
+      <div class="conc-val" style="color: var(--rust);">2.8×</div>
+    </div>
+
+    <div class="conc-row">
+      <div>
+        <div class="conc-label">Camdenton</div>
+        <div class="conc-subtitle">Camden County</div>
+      </div>
+      <div class="conc-bar-wrap">
+        <div class="conc-bar" data-pct="75" style="background: #b84a1a;"></div>
+        <div class="limit-line"></div>
+      </div>
+      <div class="conc-val" style="color: var(--rust);">2.5×</div>
+    </div>
+
+    <div class="conc-row">
+      <div>
+        <div class="conc-label">Beaufort Circle C</div>
+        <div class="conc-subtitle">Franklin County</div>
+      </div>
+      <div class="conc-bar-wrap">
+        <div class="conc-bar" data-pct="38" style="background: #c47d16;"></div>
+        <div class="limit-line"></div>
+      </div>
+      <div class="conc-val" style="color: var(--amber);">1.3×</div>
+    </div>
+
+    <div class="conc-row">
+      <div>
+        <div class="conc-label">St. James</div>
+        <div class="conc-subtitle">Phelps County</div>
+      </div>
+      <div class="conc-bar-wrap">
+        <div class="conc-bar" data-pct="35" style="background: #c47d16;"></div>
+        <div class="limit-line"></div>
+      </div>
+      <div class="conc-val" style="color: var(--amber);">1.2×</div>
+    </div>
+
+    <div class="conc-row">
+      <div>
+        <div class="conc-label">St. Peters</div>
+        <div class="conc-subtitle">St. Charles County (PFOA)</div>
+      </div>
+      <div class="conc-bar-wrap">
+        <div class="conc-bar" data-pct="32" style="background: #c47d16;"></div>
+        <div class="limit-line"></div>
+      </div>
+      <div class="conc-val" style="color: var(--amber);">1.2×</div>
+    </div>
+
+  <div class="creek-callout reveal">
+    <h4>Coldwater Creek: where two crises meet</h4>
+    <p>Coldwater Creek, a tributary of the Missouri River in north St. Louis County, holds a grim distinction. It is already known for heavy radioactive contamination from Manhattan Project uranium refining in the 1940s. In 2022, a nationwide water testing effort by Missouri Confluence Waterkeeper found that Coldwater Creek also produced the highest total PFAS concentration of any sample in the entire Midwest region — a compound disaster for a community still fighting the nuclear contamination legacy.</p>
+  </div>
+</section>
+
+<!-- ─── MISSOURI-SPECIFIC TIMELINE ────────────────── -->
+<section class="section section-alt">
+  <div class="eyebrow">Missouri timeline</div>
+  <h2 class="heading">Slow disclosure, slower action</h2>
+  <p class="lede">Missouri followed a familiar national pattern: industry pollution, delayed regulatory response, and communities left to discover the problem themselves.</p>
+
+  <div class="timeline-wrap">
+    <div class="tl-item mid">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">1940s</div>
+      <div class="tl-content">
+        <span class="tag tag-chem">chemistry</span>
+        <h4>PFAS manufacturing begins nationally</h4>
+        <p>3M begins electrochemical fluorination; PFAS enter consumer goods and industrial products. Whiteman Air Force Base is established (1942) — decades before PFAS contamination concerns emerge.</p>
+      </div>
+    </div>
+
+    <div class="tl-item bad">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">1970s</div>
+      <div class="tl-content">
+        <span class="tag tag-mil">military</span>
+        <h4>AFFF deployed at Missouri installations</h4>
+        <p>Firefighting foam containing PFOS and PFOA becomes standard at Whiteman AFB, Fort Leonard Wood, Richards-Gebaur AFB, and Lambert Airport. Fire training exercises routinely discharge large volumes directly onto soil and into drainage areas.</p>
+      </div>
+    </div>
+
+    <div class="tl-item mid">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">1984</div>
+      <div class="tl-content">
+        <span class="tag tag-mil">military</span>
+        <h4>Whiteman AFB environmental investigation begins</h4>
+        <p>A Phase I records search at Whiteman identifies 13 contaminated sites. More are found through the late 1980s, eventually totalling 44. The focus at this stage is on petroleum, solvents, and PCBs — not yet PFAS.</p>
+      </div>
+    </div>
+
+    <div class="tl-item bad">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">1998</div>
+      <div class="tl-content">
+        <span class="tag tag-chem">national</span>
+        <h4>3M finds PFOS in blood globally — tells EPA, not public</h4>
+        <p>3M's internal studies detect PFOS in blood bank samples going back to the 1970s. This is reported to the EPA but not disclosed publicly. Missouri residents are unknowingly accumulating PFAS from products and early environmental exposure.</p>
+      </div>
+    </div>
+
+    <div class="tl-item mid">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2013</div>
+      <div class="tl-content">
+        <span class="tag tag-mo">Missouri</span>
+        <h4>MoDNR begins first PFAS drinking water sampling</h4>
+        <p>Missouri DNR tests water systems serving more than 10,000 people under the EPA's UCMR3 federal monitoring program. Initial tests — using detection methods of the time — return no detections. The absence of findings reflects method sensitivity limits, not the absence of contamination.</p>
+      </div>
+    </div>
+
+    <div class="tl-item mid">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2016</div>
+      <div class="tl-content">
+        <span class="tag tag-reg">regulatory</span>
+        <h4>EPA sets 70 ppt health advisory — non-enforceable</h4>
+        <p>EPA's lifetime health advisory for PFOA and PFOS at 70 ppt applies nationally. Missouri S&T assesses 15 water systems near PFAS-related businesses and finds only low levels at most. A separate DNR/DoD investigation finds PFAS in a well at Ozark Steel Fabricators in Farmington — the well is abandoned and replaced with municipal supply.</p>
+      </div>
+    </div>
+
+    <div class="tl-item bad">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2018</div>
+      <div class="tl-content">
+        <span class="tag tag-mil">military</span>
+        <h4>Whiteman AFB groundwater test: 89,000 ppt</h4>
+        <p>Environmental Working Group data records 89,000 parts per trillion of combined PFAS (PFOA + PFOS) in on-base groundwater at Whiteman. This places Whiteman at No. 69 on EWG's list of the 100 most contaminated military bases in the country. Drinking water wells, drawn from a deeper aquifer, test non-detect.</p>
+      </div>
+    </div>
+
+    <div class="tl-item info">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2021</div>
+      <div class="tl-content">
+        <span class="tag tag-mo">Missouri</span>
+        <h4>MoDNR expands voluntary sampling statewide</h4>
+        <p>With an EPA grant, Missouri begins testing smaller water systems (serving fewer than 3,300 people). The department develops the Missouri PFAS Viewer Tool, a public-facing interactive map of results. Testing now represents water supplies for over 76% of Missouri residents.</p>
+      </div>
+    </div>
+
+    <div class="tl-item bad">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2022</div>
+      <div class="tl-content">
+        <span class="tag tag-mo">Missouri</span>
+        <h4>Coldwater Creek records highest Midwest PFAS reading</h4>
+        <p>Missouri Confluence Waterkeeper's contribution to a national testing effort finds the highest total PFAS concentration in the Midwest downstream of Coldwater Creek in north St. Louis County — a watershed already declared a federal Superfund site for radioactive Manhattan Project contamination. St. Louis beer brewed from local water also shows elevated PFAS levels in a separate study.</p>
+      </div>
+    </div>
+
+    <div class="tl-item info">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2022</div>
+      <div class="tl-content">
+        <span class="tag tag-mo">Missouri</span>
+        <h4>Voluntary wastewater sampling program launches</h4>
+        <p>MoDNR starts a voluntary PFAS sampling program for facilities renewing wastewater or stormwater permits — aiming to build a baseline dataset ahead of expected EPA wastewater PFAS regulations. Facilities with PFAS in their effluent are encouraged to participate.</p>
+      </div>
+    </div>
+
+    <div class="tl-item good">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2024</div>
+      <div class="tl-content">
+        <span class="tag tag-reg">regulatory</span>
+        <h4>EPA finalises 4 ppt MCL — Missouri systems exposed</h4>
+        <p>EPA's first-ever enforceable drinking water standard for PFAS sets MCLs at 4 ppt for PFOA and PFOS. Newly released data identifies at least five Missouri water districts — St. Robert, Camdenton, St. James, Beaufort Circle C, and St. Peters — as exceeding the limit. Utilities are given until 2031 to comply.</p>
+      </div>
+    </div>
+
+    <div class="tl-item good">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2024</div>
+      <div class="tl-content">
+        <span class="tag tag-legal">legal</span>
+        <h4>Kansas City files AFFF lawsuit; Missouri joins national MDL</h4>
+        <p>Kansas City announces a lawsuit targeting AFFF manufacturers over contamination at Kansas City Aviation Department and KC Water facilities. Two Missouri class action cases are transferred to the AFFF multi-district litigation in South Carolina. The legal theory: manufacturers knowingly concealed PFAS risks for decades.</p>
+      </div>
+    </div>
+
+    <div class="tl-item mid">
+      <div class="tl-dot"></div>
+      <div class="tl-line"></div>
+      <div class="tl-year">2026</div>
+      <div class="tl-content">
+        <span class="tag tag-reg">regulatory</span>
+        <h4>Trump administration proposes rolling back four of six MCLs</h4>
+        <p>The current administration proposes weakening limits on four of the six PFAS covered by the 2024 rule and delaying the compliance deadline to 2031. Legal challenges are underway. Missouri communities exceeding limits remain in regulatory limbo, facing costly filtration upgrades with uncertain federal backing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PFAS BODY MAP NEWSGAME ──────────────────── -->
+<section class="section" style="background:#1b1610; padding-top: clamp(60px,8vw,100px); padding-bottom: clamp(60px,8vw,100px);">
+  <div class="eyebrow" style="color:#e8a070;">
+    <span style="display:block;width:28px;height:1px;background:#e8a070;flex-shrink:0;"></span>
+    Health effects — interactive
+  </div>
+  <h2 class="heading" style="color:#ede8df; margin-bottom:10px;">Where does PFAS hit hardest?</h2>
+  <p class="lede" style="color:#7a8670; margin-bottom:36px;">Test what you know about how PFAS accumulate in the body. Match symptoms to organs — the same damage happening in communities near Whiteman AFB, Fort Leonard Wood, and Missouri's contaminated water systems.</p>
+
+  <div style="max-width:700px; margin:0 auto;">
+    <!-- Newsgame embedded inline, restyled to fit page palette -->
+    <style>
+      /* Scope game styles so they don't leak */
+      #pfas-game * { box-sizing: border-box; }
+      #pfas-game { font-family: 'Space Grotesk', sans-serif; }
+      #pfas-game .g-header {
+        background: #0f0f0a;
+        color: #ede8df;
+        padding: 14px 20px;
+        border-radius: 8px 8px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-bottom: none;
+      }
+      #pfas-game .g-header-title {
+        font-family: 'Space Mono', monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        flex: 1;
+        color: #ede8df;
+      }
+      #pfas-game .g-header-sub {
+        font-size: 11px;
+        color: #7a8670;
+        font-family: 'Space Mono', monospace;
+      }
+      #pfas-game .g-stage {
+        background: #f2ede4;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        padding: 20px;
+      }
+      #pfas-game .score-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #888;
+        font-family: 'Space Mono', monospace;
+      }
+      #pfas-game .score-val { font-size: 14px; font-weight: 600; color: #2b2218; }
+      #pfas-game .prog-track { height: 3px; background: #ddd; border-radius: 2px; margin-bottom: 18px; }
+      #pfas-game .prog-fill { height: 3px; background: #b84a1a; border-radius: 2px; transition: width .4s; }
+      #pfas-game .seg-title {
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        color: #b84a1a;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      #pfas-game .q-text { font-size: 15px; font-weight: 500; color: #2b2218; line-height: 1.55; margin-bottom: 5px; }
+      #pfas-game .body-wrap { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 14px; }
+      #pfas-game .body-svg-col { flex-shrink: 0; width: 170px; }
+      #pfas-game .symptoms-col { flex: 1; min-width: 0; }
+      #pfas-game .sym-label {
+        font-family: 'Space Mono', monospace;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #6b5a45;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      #pfas-game .sym-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+      #pfas-game .chip {
+        padding: 5px 10px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        font-size: 12px;
+        color: #2b2218;
+        cursor: pointer;
+        background: #fff;
+        transition: all .15s;
+        white-space: nowrap;
+        user-select: none;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      #pfas-game .chip:hover { background: #f0ebe0; border-color: #888; }
+      #pfas-game .chip.sel { background: #2b2218; color: #ede8df; border-color: #2b2218; }
+      #pfas-game .chip.placed { opacity: .3; cursor: default; pointer-events: none; }
+      #pfas-game .organ-btn { cursor: pointer; }
+      #pfas-game .drop-slots { display: flex; flex-direction: column; gap: 7px; }
+      #pfas-game .slot {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 9px 11px;
+        border: 1.5px dashed #ccc;
+        border-radius: 8px;
+        min-height: 38px;
+        cursor: pointer;
+        transition: border-color .15s, background .15s;
+        background: #fff;
+      }
+      #pfas-game .slot:hover { border-color: #888; }
+      #pfas-game .slot.filled { border-style: solid; border-color: #888; }
+      #pfas-game .slot.s-correct { background: #f0f8e8; border-color: #5a9e20; border-style: solid; }
+      #pfas-game .slot.s-wrong { background: #fdf0f0; border-color: #b84a1a; border-style: solid; }
+      #pfas-game .slot-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #6b5a45;
+        min-width: 78px;
+        padding-top: 2px;
+        flex-shrink: 0;
+        font-family: 'Space Mono', monospace;
+      }
+      #pfas-game .slot-answers { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; }
+      #pfas-game .placed-chip {
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 10px;
+        background: #e0d8cc;
+        color: #2b2218;
+        cursor: pointer;
+        user-select: none;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      #pfas-game .placed-chip:hover { text-decoration: line-through; opacity: .6; }
+      #pfas-game .check-btn {
+        margin-top: 11px;
+        padding: 9px 20px;
+        background: #2b2218;
+        color: #ede8df;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: background 0.2s;
+      }
+      #pfas-game .check-btn:hover { background: #b84a1a; }
+      #pfas-game .hint-text { font-size: 12px; color: #888; margin-bottom: 10px; font-style: italic; }
+      #pfas-game .fb {
+        margin-top: 13px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.6;
+        display: none;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      #pfas-game .fb.correct { background: #f0f8e8; color: #2e5a0e; border-left: 3px solid #5a9e20; }
+      #pfas-game .fb.wrong { background: #fdf0f0; color: #6b1717; border-left: 3px solid #b84a1a; }
+      #pfas-game .nxt {
+        margin-top: 12px;
+        padding: 9px 20px;
+        background: #2b2218;
+        color: #ede8df;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        display: none;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: background 0.2s;
+      }
+      #pfas-game .nxt:hover { background: #b84a1a; }
+      #pfas-game .results-screen { text-align: center; padding: 10px 0; }
+      #pfas-game .big-score {
+        font-size: 58px;
+        font-weight: 600;
+        color: #2b2218;
+        margin: 10px 0 4px;
+        font-family: 'Space Mono', monospace;
+      }
+      #pfas-game .res-sub {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 20px;
+        font-family: 'Space Mono', monospace;
+        letter-spacing: .5px;
+      }
+      #pfas-game .res-rows { text-align: left; margin-top: 8px; }
+      #pfas-game .res-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px solid #e0d8cc;
+        font-size: 12px;
+      }
+      #pfas-game .res-row:last-child { border: none; }
+      #pfas-game .ri { width: 16px; text-align: center; font-size: 13px; flex-shrink: 0; }
+      #pfas-game .rt { flex: 1; color: #6b5a45; }
+      #pfas-game .rc { color: #3B6D11; font-weight: 600; }
+      #pfas-game .rw { color: #b84a1a; font-weight: 600; }
+      #pfas-game .replay-btn {
+        margin-top: 18px;
+        padding: 10px 24px;
+        background: #2b2218;
+        color: #ede8df;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: background 0.2s;
+      }
+      #pfas-game .replay-btn:hover { background: #b84a1a; }
+    </style>
+
+    <div id="pfas-game">
+      <div class="g-header">
+        <div class="g-header-title">PFAS Body Map</div>
+        <div class="g-header-sub">Where do PFAS hit hardest?</div>
+      </div>
+      <div class="g-stage">
+        <div class="score-bar">
+          <span>Round <span id="g-q-num">1</span> of <span id="g-q-total">5</span></span>
+          <span>Score: <span class="score-val" id="g-score">0</span></span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="g-prog" style="width:0%"></div></div>
+        <div id="g-q-area"></div>
+      </div>
+    </div>
+
+    <script>
+    (function() {
+      var rounds = [
+        {
+          segment:"Round 1 — Immune System",
+          q:"Someone has been drinking PFAS-contaminated well water for years. Now they keep getting sick and their flu shots barely seem to work. Which of these symptoms are signs their immune system is taking a hit?",
+          hint:"Tap a symptom to select it, then tap the glowing organ on the body to place it.",
+          slots:[{label:"Immune",organ:"immune",correct:["Vaccine shots don't work as well","Catching every bug that goes around","Low white blood cell count"]}],
+          chips:["Vaccine shots don't work as well","Catching every bug that goes around","Low white blood cell count","Skyrocketing LDL cholesterol","Kidney tumor showing up on a scan"],
+          fb:{
+            correct:"Nailed it! PFAS are basically kryptonite for your immune system. The EPA says messed-up immune response is the number one most serious health effect from PFAS exposure. Even tiny amounts can measurably weaken how well childhood vaccines protect you.",
+            wrong:"PFAS are really good at knocking out your immune defenses. The right answers were: vaccines not working well, getting sick all the time, and low white blood cell counts. The cholesterol stuff is a heart problem, and the kidney tumor is its own separate concern."
+          }
+        },
+        {
+          segment:"Round 2 — Heart & Cardiovascular",
+          q:"A 52-year-old has sky-high PFAS levels in their blood. Their doctor is worried about their heart. Which of these symptoms point to cardiovascular trouble from PFAS?",
+          hint:"Tap a symptom to select it, then tap the heart on the body.",
+          slots:[{label:"Heart",organ:"heart",correct:["Skyrocketing LDL cholesterol","High blood pressure","Weight that won't budge"]}],
+          chips:["Skyrocketing LDL cholesterol","High blood pressure","Weight that won't budge","Low sperm count","Thyroid going haywire"],
+          fb:{
+            correct:"You got it! PFAS mess with how your body handles fats, which sends your bad LDL cholesterol through the roof. That, combined with rising blood pressure and harder-to-lose weight, adds up to real cardiovascular risk.",
+            wrong:"When it comes to the heart, PFAS drive up bad LDL cholesterol, raise your blood pressure, and make it harder to keep weight off. Low sperm count is a reproductive thing, and thyroid issues are a hormone thing."
+          }
+        },
+        {
+          segment:"Round 3 — Liver & Kidneys",
+          q:"A firefighter with heavy PFAS exposure gets some bloodwork back. Their liver enzymes are off and their kidneys aren't functioning normally. Match each symptom to the right organ.",
+          hint:"Tap a chip, then tap the liver OR the kidneys on the body.",
+          slots:[
+            {label:"Liver",organ:"liver",correct:["Liver enzymes off the charts","Higher risk of liver tumors","Fatty liver (not from drinking)"]},
+            {label:"Kidneys",organ:"kidneys",correct:["Higher risk of kidney cancer","Kidneys not filtering right","Protein leaking into urine"]}
+          ],
+          chips:["Liver enzymes off the charts","Higher risk of liver tumors","Fatty liver (not from drinking)","Higher risk of kidney cancer","Kidneys not filtering right","Protein leaking into urine"],
+          fb:{
+            correct:"Excellent! PFOA and PFOS love to pile up in liver and kidney tissue. The liver starts showing weird enzyme levels and fat buildup. Kidney cancer is one of the most clearly documented PFAS-linked cancers, right alongside testicular cancer.",
+            wrong:"PFAS love to accumulate in your liver and kidneys. Liver problems: weird enzyme levels, fatty liver, and tumor risk. Kidney problems: reduced function, protein leaking into urine, and a higher cancer risk."
+          }
+        },
+        {
+          segment:"Round 4 — Thyroid & Hormones",
+          q:"A patient has mysterious weight gain, constant fatigue, and their hormones are all over the place. Doctors think PFAS might be messing with their thyroid. Which symptoms point to thyroid and hormone disruption?",
+          hint:"Tap a chip, then tap the thyroid on the neck area.",
+          slots:[{label:"Thyroid",organ:"thyroid",correct:["Underactive thyroid (hypothyroidism)","Hormones totally out of whack","Abnormal TSH levels","Metabolism grinding to a halt"]}],
+          chips:["Underactive thyroid (hypothyroidism)","Hormones totally out of whack","Abnormal TSH levels","Metabolism grinding to a halt","PFAS passing through the placenta","Higher risk of kidney cancer"],
+          fb:{
+            correct:"Spot on! PFAS are shaped a lot like thyroid hormones, so they basically sneak in and hijack the same receptors, throwing the whole system off. This causes an underactive thyroid, messed-up TSH levels, and a sluggish metabolism.",
+            wrong:"PFAS are sneaky. Shaped just like thyroid hormones, they hijack those receptors and cause real chaos. That leads to an underactive thyroid, abnormal TSH, hormone disruption, and a metabolism that stops cooperating."
+          }
+        },
+        {
+          segment:"Round 5 — Reproductive System",
+          q:"A couple struggling with infertility finds out they both have elevated PFAS in their blood. Which of these symptoms are tied to how PFAS mess with the reproductive system?",
+          hint:"Tap a chip, then tap the lower body reproductive region.",
+          slots:[{label:"Reproductive",organ:"repro",correct:["Having trouble getting pregnant","Preeclampsia during pregnancy","Babies born underweight","Low sperm count"]}],
+          chips:["Having trouble getting pregnant","Preeclampsia during pregnancy","Babies born underweight","Low sperm count","Skyrocketing LDL cholesterol","Liver enzymes off the charts"],
+          fb:{
+            correct:"Exactly right! PFAS do a number on reproduction across the board. They cross the placenta through umbilical cord blood, meaning developing babies get exposed too. Effects include infertility in both sexes, dangerous pregnancy complications, smaller babies, and disrupted sperm. They even show up in breast milk.",
+            wrong:"PFAS hit the reproductive system hard. Trouble getting pregnant, dangerous pregnancy complications, underweight babies, and low sperm counts. Because PFAS can cross the placenta and get into breast milk, even newborns can be exposed."
+          }
+        }
+      ];
+
+      var OM = {
+        thyroid:{fill:"#F4A0C0",stroke:"#C0336A",tFill:"#72102e"},
+        immune: {fill:"#A090E8",stroke:"#4A3AB0",tFill:"#2e2480"},
+        heart:  {fill:"#F08070",stroke:"#C03820",tFill:"#7a1a08"},
+        liver:  {fill:"#E8A840",stroke:"#9E6010",tFill:"#5c3502"},
+        kidneys:{fill:"#70D8A8",stroke:"#107850",tFill:"#064530"},
+        repro:  {fill:"#90C0F0",stroke:"#1050A0",tFill:"#0a2e6a"}
+      };
+
+      function svgBody(activeOrgans, glowOrgan) {
+        function os(o) {
+          var isActive = activeOrgans.indexOf(o) !== -1;
+          var isGlow = (glowOrgan === o || glowOrgan === 'auto');
+          if (!isActive) return 'opacity:0.15;pointer-events:none;cursor:default';
+          if (isGlow) return 'opacity:1;cursor:pointer;filter:drop-shadow(0 0 6px '+OM[o].stroke+')';
+          return 'opacity:0.88;cursor:pointer';
+        }
+        return '<svg viewBox="0 0 160 340" width="100%" xmlns="http://www.w3.org/2000/svg">'+
+        '<defs><radialGradient id="gsg" cx="50%" cy="30%" r="70%">'+
+        '<stop offset="0%" stop-color="#e8c8a8"/><stop offset="100%" stop-color="#c89870"/>'+
+        '</radialGradient></defs>'+
+        '<rect x="70" y="52" width="20" height="18" rx="4" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<ellipse cx="80" cy="32" rx="24" ry="29" fill="url(#gsg)" stroke="#b89060" stroke-width=".8"/>'+
+        '<ellipse cx="56" cy="34" rx="4.5" ry="7" fill="#dbb890" stroke="#b89060" stroke-width=".7"/>'+
+        '<ellipse cx="104" cy="34" rx="4.5" ry="7" fill="#dbb890" stroke="#b89060" stroke-width=".7"/>'+
+        '<ellipse cx="80" cy="10" rx="24" ry="12" fill="#5a3e2b"/>'+
+        '<rect x="56" y="5" width="48" height="14" rx="7" fill="#5a3e2b"/>'+
+        '<ellipse cx="71" cy="28" rx="5" ry="3.5" fill="#fff"/>'+
+        '<ellipse cx="89" cy="28" rx="5" ry="3.5" fill="#fff"/>'+
+        '<ellipse cx="72" cy="28" rx="2.5" ry="2.5" fill="#3a2510"/>'+
+        '<ellipse cx="90" cy="28" rx="2.5" ry="2.5" fill="#3a2510"/>'+
+        '<path d="M66 23 Q71 21 76 23" stroke="#5a3e2b" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+        '<path d="M84 23 Q89 21 94 23" stroke="#5a3e2b" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+        '<path d="M80 31 Q77 38 78 40 Q80 41.5 82 40 Q83 38 80 31" stroke="#b89060" stroke-width=".8" fill="none"/>'+
+        '<path d="M74 44 Q80 47.5 86 44" stroke="#a06050" stroke-width="1.2" fill="none" stroke-linecap="round"/>'+
+        '<path d="M44 70 Q38 72 36 85 L36 162 Q36 168 44 169 L116 169 Q124 168 124 162 L124 85 Q122 72 116 70 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M36 78 Q24 82 20 110 Q18 125 22 140 L30 138 Q28 122 30 108 Q34 88 44 82 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M22 140 Q18 158 20 175 L30 174 Q29 158 30 138 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<ellipse cx="25" cy="180" rx="8" ry="9" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M124 78 Q136 82 140 110 Q142 125 138 140 L130 138 Q132 122 130 108 Q126 88 116 82 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M138 140 Q142 158 140 175 L130 174 Q131 158 130 138 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<ellipse cx="135" cy="180" rx="8" ry="9" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M40 200 Q36 210 36 240 L36 270 L52 270 L54 240 Q55 210 52 200 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M36 270 Q34 295 36 318 L50 318 L52 270 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M120 200 Q124 210 124 240 L124 270 L108 270 L106 240 Q105 210 108 200 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<path d="M124 270 Q126 295 124 318 L110 318 L108 270 Z" fill="#dbb890" stroke="#b89060" stroke-width=".8"/>'+
+        '<ellipse cx="44" cy="270" rx="8" ry="6" fill="#d4ac88" stroke="#b89060" stroke-width=".5"/>'+
+        '<ellipse cx="116" cy="270" rx="8" ry="6" fill="#d4ac88" stroke="#b89060" stroke-width=".5"/>'+
+        '<path d="M44 75 Q38 77 36 88 L36 162 Q36 166 44 167 L116 167 Q124 166 124 162 L124 88 Q122 77 116 75 Q100 70 80 69 Q60 70 44 75 Z" fill="#3a5a8a" stroke="#2a4070" stroke-width=".8"/>'+
+        '<path d="M68 72 Q80 83 92 72" stroke="#2a4070" stroke-width="1" fill="#dbb890"/>'+
+        '<path d="M36 88 Q26 90 22 110 Q20 122 24 134 L32 132 Q30 120 32 108 Q36 92 44 88 Z" fill="#3a5a8a" stroke="#2a4070" stroke-width=".8"/>'+
+        '<path d="M24 134 Q21 140 22 143 L32 141 Q32 138 32 132 Z" fill="#2a4070" stroke="#1a3060" stroke-width=".6"/>'+
+        '<path d="M124 88 Q134 90 138 110 Q140 122 136 134 L128 132 Q130 120 128 108 Q124 92 116 88 Z" fill="#3a5a8a" stroke="#2a4070" stroke-width=".8"/>'+
+        '<path d="M136 134 Q139 140 138 143 L128 141 Q128 138 128 132 Z" fill="#2a4070" stroke="#1a3060" stroke-width=".6"/>'+
+        '<path d="M36 162 Q36 168 44 169 L116 169 Q124 168 124 162" stroke="#2a4070" stroke-width="1" fill="none"/>'+
+        '<path d="M40 166 Q36 168 36 175 L36 250 Q36 254 44 255 L76 255 L80 166 Z" fill="#7a7a8a" stroke="#5a5a6a" stroke-width=".8"/>'+
+        '<path d="M120 166 Q124 168 124 175 L124 250 Q124 254 116 255 L84 255 L80 166 Z" fill="#7a7a8a" stroke="#5a5a6a" stroke-width=".8"/>'+
+        '<line x1="80" y1="166" x2="80" y2="212" stroke="#5a5a6a" stroke-width=".8"/>'+
+        '<rect x="36" y="163" width="88" height="7" rx="2" fill="#5a5a6a" stroke="#3a3a4a" stroke-width=".6"/>'+
+        '<rect x="33" y="312" width="20" height="10" rx="3" fill="#eee" stroke="#ccc" stroke-width=".6"/>'+
+        '<rect x="107" y="312" width="20" height="10" rx="3" fill="#eee" stroke="#ccc" stroke-width=".6"/>'+
+        '<path d="M32 318 Q33 326 43 328 Q55 328 56 320 L50 318 Z" fill="#3a2818" stroke="#1a1008" stroke-width=".8"/>'+
+        '<path d="M106 318 Q107 326 117 328 Q129 328 130 320 L124 318 Z" fill="#3a2818" stroke="#1a1008" stroke-width=".8"/>'+
+        '<g class="organ-btn" data-organ="thyroid" style="'+os('thyroid')+'">'+
+        '<path d="M72 62 Q76 59 80 60 Q84 59 88 62 Q87 72 80 73 Q73 72 72 62 Z" fill="'+OM.thyroid.fill+'" stroke="'+OM.thyroid.stroke+'" stroke-width="1.5"/>'+
+        '<text x="80" y="70" text-anchor="middle" font-size="7" fill="'+OM.thyroid.tFill+'" font-family="sans-serif" font-weight="700">thyroid</text>'+
+        '</g>'+
+        '<g class="organ-btn" data-organ="immune" style="'+os('immune')+'">'+
+        '<ellipse cx="64" cy="92" rx="8" ry="8" fill="'+OM.immune.fill+'" stroke="'+OM.immune.stroke+'" stroke-width="1.5"/>'+
+        '<ellipse cx="96" cy="92" rx="8" ry="8" fill="'+OM.immune.fill+'" stroke="'+OM.immune.stroke+'" stroke-width="1.5"/>'+
+        '<ellipse cx="80" cy="85" rx="7" ry="7" fill="#B0A0F0" stroke="'+OM.immune.stroke+'" stroke-width="1.2"/>'+
+        '<text x="80" y="105" text-anchor="middle" font-size="7" fill="'+OM.immune.tFill+'" font-family="sans-serif" font-weight="700">immune</text>'+
+        '</g>'+
+        '<g class="organ-btn" data-organ="heart" style="'+os('heart')+'">'+
+        '<path d="M73 110 Q70 105 65 107 Q59 109 60 116 Q61 122 73 130 Q85 122 86 116 Q87 109 81 107 Q76 105 73 110 Z" fill="'+OM.heart.fill+'" stroke="'+OM.heart.stroke+'" stroke-width="1.5"/>'+
+        '<text x="73" y="139" text-anchor="middle" font-size="7" fill="'+OM.heart.tFill+'" font-family="sans-serif" font-weight="700">heart</text>'+
+        '</g>'+
+        '<g class="organ-btn" data-organ="liver" style="'+os('liver')+'">'+
+        '<path d="M87 115 Q106 115 111 121 Q115 131 111 141 Q105 150 89 150 Q79 147 77 140 Q75 130 81 120 Z" fill="'+OM.liver.fill+'" stroke="'+OM.liver.stroke+'" stroke-width="1.5"/>'+
+        '<text x="95" y="136" text-anchor="middle" font-size="7" fill="'+OM.liver.tFill+'" font-family="sans-serif" font-weight="700">liver</text>'+
+        '</g>'+
+        '<g class="organ-btn" data-organ="kidneys" style="'+os('kidneys')+'">'+
+        '<path d="M54 138 Q47 135 46 143 Q46 154 52 157 Q59 156 60 149 Q61 140 54 138 Z" fill="'+OM.kidneys.fill+'" stroke="'+OM.kidneys.stroke+'" stroke-width="1.5"/>'+
+        '<path d="M68 138 Q75 135 76 143 Q76 154 70 157 Q63 156 62 149 Q61 140 68 138 Z" fill="'+OM.kidneys.fill+'" stroke="'+OM.kidneys.stroke+'" stroke-width="1.5"/>'+
+        '<text x="61" y="165" text-anchor="middle" font-size="7" fill="'+OM.kidneys.tFill+'" font-family="sans-serif" font-weight="700">kidneys</text>'+
+        '</g>'+
+        '<g class="organ-btn" data-organ="repro" style="'+os('repro')+'">'+
+        '<path d="M60 175 Q58 170 64 168 Q72 166 80 167 Q88 166 96 168 Q102 170 100 175 Q98 186 80 189 Q62 186 60 175 Z" fill="'+OM.repro.fill+'" stroke="'+OM.repro.stroke+'" stroke-width="1.5"/>'+
+        '<text x="80" y="183" text-anchor="middle" font-size="7" fill="'+OM.repro.tFill+'" font-family="sans-serif" font-weight="700">repro</text>'+
+        '</g>'+
+        '</svg>';
+      }
+
+      var cur=0, gscore=0, ganswers=[], gSelChip=null, gDzState={};
+
+      function gcid(c){ return 'gc_'+c.replace(/[^a-z0-9]/gi,'_'); }
+
+      function gRender() {
+        document.getElementById('g-q-num').textContent = cur+1;
+        document.getElementById('g-q-total').textContent = rounds.length;
+        document.getElementById('g-score').textContent = gscore;
+        document.getElementById('g-prog').style.width = ((cur/rounds.length)*100)+'%';
+        gSelChip=null; gDzState={};
+        gRenderRound(rounds[cur]);
+      }
+
+      function gRenderRound(r) {
+        var area = document.getElementById('g-q-area');
+        var activeOrgans = r.slots.map(function(s){return s.organ;});
+        var slotsHtml='';
+        r.slots.forEach(function(s,i){
+          slotsHtml+='<div class="slot" id="gslot-'+i+'" data-idx="'+i+'">'+
+            '<span class="slot-label">'+s.label+'</span>'+
+            '<div class="slot-answers" id="gslot-ans-'+i+'"></div>'+
+            '</div>';
+        });
+        var chipsHtml='';
+        r.chips.forEach(function(c){
+          chipsHtml+='<div class="chip" id="'+gcid(c)+'" data-val="'+encodeURIComponent(c)+'">'+c+'</div>';
+        });
+        area.innerHTML=
+          '<div class="seg-title">'+r.segment+'</div>'+
+          '<div class="q-text">'+r.q+'</div>'+
+          '<div class="hint-text">'+r.hint+'</div>'+
+          '<div class="body-wrap">'+
+            '<div class="body-svg-col" id="g-body-svg">'+svgBody(activeOrgans,'none')+'</div>'+
+            '<div class="symptoms-col">'+
+              '<div class="sym-label">Symptoms — tap to select</div>'+
+              '<div class="sym-chips" id="g-chip-pool">'+chipsHtml+'</div>'+
+              '<div class="sym-label" style="margin-top:6px">Drop zone</div>'+
+              '<div class="drop-slots" id="g-drop-slots">'+slotsHtml+'</div>'+
+              '<button class="check-btn" id="g-check-btn">Check my answers</button>'+
+            '</div>'+
+          '</div>'+
+          '<div class="fb" id="g-fb"></div>'+
+          '<button class="nxt" id="g-nxt">Next round →</button>';
+        gAttach();
+      }
+
+      function gAttach() {
+        document.getElementById('g-chip-pool').addEventListener('click',function(e){
+          var chip=e.target.closest('.chip');
+          if(!chip||chip.classList.contains('placed')) return;
+          var val=decodeURIComponent(chip.dataset.val);
+          document.querySelectorAll('#pfas-game .chip').forEach(function(c){c.classList.remove('sel');});
+          if(gSelChip===val){gSelChip=null;gRefreshSvg();return;}
+          gSelChip=val; chip.classList.add('sel'); gRefreshSvg();
+        });
+        document.getElementById('g-body-svg').addEventListener('click',gHandleOrgan);
+        document.getElementById('g-drop-slots').addEventListener('click',function(e){
+          var pc=e.target.closest('.placed-chip');
+          if(pc){gRemoveFromSlot(decodeURIComponent(pc.dataset.val),parseInt(pc.dataset.idx));return;}
+          if(!gSelChip) return;
+          var slot=e.target.closest('.slot');
+          if(!slot) return;
+          gPlaceChip(gSelChip,parseInt(slot.dataset.idx));
+          gSelChip=null;
+          document.querySelectorAll('#pfas-game .chip').forEach(function(c){c.classList.remove('sel');});
+        });
+        document.getElementById('g-check-btn').addEventListener('click',gCheckAnswers);
+        document.getElementById('g-nxt').addEventListener('click',gNextRound);
+      }
+
+      function gHandleOrgan(e) {
+        if(!gSelChip) return;
+        var btn=e.target.closest('[data-organ]');
+        if(!btn) return;
+        var organKey=btn.dataset.organ;
+        var r=rounds[cur];
+        var slotIdx=-1;
+        r.slots.forEach(function(s,i){if(s.organ===organKey)slotIdx=i;});
+        if(slotIdx===-1) return;
+        gPlaceChip(gSelChip,slotIdx);
+        gSelChip=null;
+        document.querySelectorAll('#pfas-game .chip').forEach(function(c){c.classList.remove('sel');});
+        gRefreshSvg();
+      }
+
+      function gRefreshSvg() {
+        var r=rounds[cur];
+        var activeOrgans=r.slots.map(function(s){return s.organ;});
+        var glow=gSelChip?'auto':'none';
+        document.getElementById('g-body-svg').innerHTML=svgBody(activeOrgans,glow);
+        document.getElementById('g-body-svg').addEventListener('click',gHandleOrgan);
+      }
+
+      function gPlaceChip(val,slotIdx) {
+        if(!gDzState[slotIdx]) gDzState[slotIdx]=[];
+        if(gDzState[slotIdx].indexOf(val)!==-1) return;
+        gDzState[slotIdx].push(val);
+        var el=document.getElementById(gcid(val));
+        if(el) el.classList.add('placed');
+        gRenderSlot(slotIdx);
+      }
+
+      function gRemoveFromSlot(val,slotIdx) {
+        if(!gDzState[slotIdx]) return;
+        gDzState[slotIdx]=gDzState[slotIdx].filter(function(v){return v!==val;});
+        var el=document.getElementById(gcid(val));
+        if(el) el.classList.remove('placed','sel');
+        gRenderSlot(slotIdx);
+      }
+
+      function gRenderSlot(idx) {
+        var ans=document.getElementById('gslot-ans-'+idx);
+        var slot=document.getElementById('gslot-'+idx);
+        var items=gDzState[idx]||[];
+        var html='';
+        items.forEach(function(v){
+          html+='<span class="placed-chip" data-val="'+encodeURIComponent(v)+'" data-idx="'+idx+'">'+v+' ×</span>';
+        });
+        ans.innerHTML=html;
+        slot.classList.toggle('filled',items.length>0);
+      }
+
+      function gCheckAnswers() {
+        var r=rounds[cur];
+        var allCorrect=true;
+        r.slots.forEach(function(s,i){
+          var placed=gDzState[i]||[];
+          var cSet={};
+          s.correct.forEach(function(c){cSet[c]=true;});
+          var pSet={};
+          placed.forEach(function(p){pSet[p]=true;});
+          var ok=s.correct.every(function(c){return pSet[c];})&&placed.every(function(p){return cSet[p];});
+          if(!ok) allCorrect=false;
+          document.getElementById('gslot-'+i).classList.add(ok?'s-correct':'s-wrong');
+        });
+        if(allCorrect) gscore++;
+        var label=r.segment.split('—')[1]?r.segment.split('—')[1].trim():r.segment;
+        ganswers.push({q:'Round '+(cur+1)+': '+label,correct:allCorrect});
+        var fb=document.getElementById('g-fb');
+        fb.className='fb '+(allCorrect?'correct':'wrong');
+        fb.textContent=allCorrect?r.fb.correct:r.fb.wrong;
+        fb.style.display='block';
+        document.getElementById('g-check-btn').style.display='none';
+        document.getElementById('g-nxt').style.display='inline-block';
+        document.querySelectorAll('#pfas-game .chip').forEach(function(c){c.style.pointerEvents='none';});
+        document.querySelectorAll('#pfas-game .placed-chip').forEach(function(c){c.style.pointerEvents='none';});
+      }
+
+      function gNextRound() {
+        cur++;
+        if(cur>=rounds.length) gShowResults();
+        else gRender();
+      }
+
+      function gShowResults() {
+        document.getElementById('g-prog').style.width='100%';
+        document.getElementById('g-score').textContent=gscore;
+        var pct=Math.round((gscore/rounds.length)*100);
+        var g=pct>=80?'PFAS Expert':pct>=60?'Sharp Learner':pct>=40?'Getting There':'Keep At It';
+        var rowsHtml='';
+        ganswers.forEach(function(a){
+          rowsHtml+='<div class="res-row">'+
+            '<span class="ri">'+(a.correct?'✓':'✗')+'</span>'+
+            '<span class="rt">'+a.q+'</span>'+
+            '<span class="'+(a.correct?'rc':'rw')+'">'+(a.correct?'Correct':'Missed')+'</span>'+
+            '</div>';
+        });
+        document.getElementById('g-q-area').innerHTML=
+          '<div class="results-screen">'+
+          '<div class="seg-title">All done!</div>'+
+          '<div class="big-score">'+gscore+'/'+rounds.length+'</div>'+
+          '<div class="res-sub">'+g+' &nbsp;·&nbsp; '+pct+'% correct</div>'+
+          '<div class="res-rows">'+rowsHtml+'</div>'+
+          '<button class="replay-btn" id="g-replay-btn">Play again</button>'+
+          '</div>';
+        document.getElementById('g-replay-btn').addEventListener('click',function(){
+          cur=0;gscore=0;ganswers=[];gRender();
+        });
+      }
+
+      gRender();
+    })();
+    </script>
+  </div>
+</section>
+
+<!-- ─── WHAT'S BEING DONE ──────────────────────── -->
+<section class="section section-dark">
+  <div class="eyebrow">Missouri response</div>
+  <h2 class="heading">What's being done — and what isn't</h2>
+  <p class="lede">Missouri has taken some proactive steps, but remains without state-level PFAS regulation — still relying entirely on federal standards that are themselves under political challenge.</p>
+
+  <div class="action-grid">
+    <div class="action-card c1 reveal">
+      <div class="ico">🗺</div>
+      <h4>MoDNR PFAS Viewer</h4>
+      <p>Missouri's public-facing interactive map tool displays PFAS sampling results from public water systems across the state, updated as testing continues. It covers systems serving over 76% of Missouri's population — a transparency step, though not a remedy.</p>
+    </div>
+    <div class="action-card c1 reveal">
+      <div class="ico">🧪</div>
+      <h4>Expanded monitoring</h4>
+      <p>Since 2022, facilities renewing wastewater and stormwater permits are invited to voluntarily test for PFAS. The data builds a pre-regulatory baseline. Federal UCMR5 rules (2023–2025) have mandated testing for 29 PFAS across all larger systems nationally.</p>
+    </div>
+    <div class="action-card c2 reveal">
+      <div class="ico">💧</div>
+      <h4>Water system upgrades</h4>
+      <p>Missouri is receiving roughly $237 million in federal infrastructure funds for Clean Water and Drinking Water revolving funds, with portions targeting emerging contaminants. Granular activated carbon and reverse osmosis are the main treatment technologies for PFAS removal.</p>
+    </div>
+    <div class="action-card c2 reveal">
+      <div class="ico">⚖</div>
+      <h4>Legal accountability</h4>
+      <p>Kansas City's 2024 lawsuit and two Missouri class actions in the national MDL seek damages from 3M, DuPont, and other manufacturers. The legal route offers the prospect of remediation funding independent of federal regulatory action.</p>
+    </div>
+    <div class="action-card c3 reveal">
+      <div class="ico">🚫</div>
+      <h4>What Missouri doesn't have</h4>
+      <p>Missouri has no state-level PFAS regulation. PFAS are not classified as hazardous substances under Missouri law. The state has no mandatory testing requirements beyond federal mandates, and no independent MCLs. This puts Missouri behind more proactive states like Michigan and Maine.</p>
+    </div>
+    <div class="action-card c3 reveal">
+      <div class="ico">🏠</div>
+      <h4>What you can do now</h4>
+      <p>Check your water system's results in the MoDNR PFAS Viewer. If your community exceeds EPA limits, consider a certified reverse osmosis or activated carbon filter. Contact your city council or state representative to advocate for enforceable Missouri-level PFAS standards.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Sources: ITRC PFAS History and Use Fact Sheet (Aug 2020) · Missouri DNR PFAS data · EPA UCMR monitoring · EWG military PFAS database · KCUR / The Beacon (2026) · Kansas City AFFF lawsuit press release · KOMU Target 8 investigations · TorHoerman Law / EWG Whiteman AFB data</p>
+  <p style="margin-top:6px;">Data reflects conditions as of early 2026. Regulatory status is subject to ongoing legal and political change. MoDNR PFAS Viewer: <a href="https://dnr.mo.gov/contaminant-spotlight/perfluoroalkyl-polyfluoroalkyl-substances-pfas" target="_blank">dnr.mo.gov</a></p>
+</footer>
+
+<script>
+// ─── HERO CANVAS ──────────────────────────────────────
+const cvs = document.getElementById('hero-map');
+const ctx = cvs.getContext('2d');
+
+function resize() {
+  cvs.width = cvs.offsetWidth;
+  cvs.height = cvs.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Draw simplified Missouri outline + dot particles
+const pts = Array.from({length: 80}, () => ({
+  // bias toward Missouri shape (roughly 25–85% x, 20–80% y)
+  x: (0.15 + Math.random() * 0.75),
+  y: (0.15 + Math.random() * 0.72),
+  vx: (Math.random() - 0.5) * 0.0003,
+  vy: (Math.random() - 0.5) * 0.0003,
+  r: Math.random() * 2.5 + 0.5,
+  col: Math.random() > 0.6 ? '#c44b1e' : Math.random() > 0.5 ? '#7fbfb0' : '#8a6a3e'
+}));
+
+function draw() {
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  const w = cvs.width, h = cvs.height;
+
+  pts.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0.1) p.x = 0.9;
+    if (p.x > 0.9) p.x = 0.1;
+    if (p.y < 0.1) p.y = 0.9;
+    if (p.y > 0.9) p.y = 0.1;
+
+    ctx.beginPath();
+    ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.col + '88';
+    ctx.fill();
+  });
+
+  pts.forEach((a, i) => {
+    for (let j = i + 1; j < pts.length; j++) {
+      const b = pts[j];
+      const dx = (a.x - b.x) * w, dy = (a.y - b.y) * h;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 90) {
+        ctx.beginPath();
+        ctx.moveTo(a.x*w, a.y*h);
+        ctx.lineTo(b.x*w, b.y*h);
+        ctx.strokeStyle = `rgba(127,191,176,${(1-d/90)*0.15})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ─── SCROLL REVEAL ────────────────────────────────────
+const revEls = document.querySelectorAll('.reveal');
+const tlItems = document.querySelectorAll('.tl-item');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.12 });
+
+revEls.forEach(el => obs.observe(el));
+tlItems.forEach(el => obs.observe(el));
+
+// ─── BAR CHART ANIMATION ──────────────────────────────
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.conc-bar').forEach(b => {
+        b.style.width = b.dataset.pct + '%';
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+const cc = document.getElementById('concChart');
+if (cc) barObs.observe(cc);
+
+// ─── SCROLLYTELLING ───────────────────────────────────
+const steps = document.querySelectorAll('.step');
+
+function opacity(id, v, delay = 0) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.transition = `opacity 0.7s ease ${delay}ms`;
+  el.style.opacity = v;
+}
+
+function childOpacity(parentId, tag, v) {
+  const el = document.getElementById(parentId);
+  if (!el) return;
+  el.querySelectorAll(tag).forEach(c => {
+    c.style.transition = 'opacity 0.6s ease';
+    c.style.opacity = v;
+  });
+}
+
+const states = [
+  () => {
+    // Step 0: show AFFF box only
+    childOpacity('f-base', '*', 0);
+    opacity('f-ar1', 0);
+    opacity('f-ar2', 0);
+    opacity('f-ar3', 0);
+    opacity('f-ar4', 0);
+    opacity('lbl-1970', 0.8);
+    opacity('lbl-1984', 0);
+    opacity('lbl-2020', 0);
+    opacity('lbl-2024', 0);
+    childOpacity('f-ground', '*', 0);
+    childOpacity('f-water', '*', 0);
+    document.getElementById('river-path').style.opacity = 0;
+    document.getElementById('river-line').style.opacity = 0;
+    document.getElementById('river-lbl').style.opacity = 0;
+    childOpacity('f-plant', '*', 0);
+    childOpacity('f-tap', '*', 0);
+  },
+  () => {
+    // Step 1: + bases + arrow
+    opacity('f-ar1', 1);
+    opacity('lbl-1984', 0.8);
+    childOpacity('f-base', '*', 1);
+    const baseRect = document.querySelector('#f-base rect');
+    const baseTxts = document.querySelectorAll('#f-base text');
+    if (baseRect) baseRect.style.opacity = 1;
+    baseTxts.forEach(t => t.style.opacity = 1);
+  },
+  () => {
+    // Step 2: + ground + river
+    opacity('f-ar2', 1);
+    opacity('lbl-2020', 0.8);
+    const groundEls = document.querySelectorAll('#f-ground *');
+    groundEls.forEach(el => { el.style.transition = 'opacity 0.7s'; el.style.opacity = 1; });
+    const wEls = document.querySelectorAll('#f-water *');
+    wEls.forEach(el => { el.style.transition = 'opacity 0.7s'; el.style.opacity = 1; });
+  },
+  () => {
+    // Step 3: + treatment plant
+    opacity('f-ar3', 1);
+    opacity('lbl-2024', 0.8);
+    const plantEls = document.querySelectorAll('#f-plant *');
+    plantEls.forEach(el => { el.style.transition = 'opacity 0.7s'; el.style.opacity = 1; });
+  },
+  () => {
+    // Step 4: + tap water
+    opacity('f-ar4', 1);
+    const tapEls = document.querySelectorAll('#f-tap *');
+    tapEls.forEach(el => { el.style.transition = 'opacity 0.7s'; el.style.opacity = 1; });
+  }
+];
+
+states[0]();
+
+const stepObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const n = parseInt(e.target.dataset.step);
+      steps.forEach((s, i) => s.classList.toggle('active', i === n));
+      if (states[n]) states[n]();
+    }
+  });
+}, { threshold: 0.55 });
+
+steps.forEach(s => stepObs.observe(s));
+</script>
+</body>
+</html>
